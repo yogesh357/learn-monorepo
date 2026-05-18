@@ -2,6 +2,8 @@ import Image, { type ImageProps } from "next/image";
 import { Button } from "@repo/ui/button";
 import styles from "./page.module.css";
 
+import { formatDate } from "@myapp/utils";
+
 type Props = Omit<ImageProps, "src"> & {
   srcLight: string;
   srcDark: string;
@@ -21,6 +23,9 @@ const ThemeImage = (props: Props) => {
 export default function Home() {
   return (
     <div className={styles.page}>
+      <p className="bg-red-500">{
+        formatDate(new Date())
+      }</p>
       <main className={styles.main}>
         <ThemeImage
           className={styles.logo}
